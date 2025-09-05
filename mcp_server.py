@@ -32,6 +32,24 @@ def edit_doc(doc_id: str, new_content: str) -> str:
     return f"✅ Document '{doc_id}' updated successfully."
 
 
+@mcp.resource(
+    "docs://documents",
+    mime_type="application/json"
+)
+
+def list_docs() -> list[str]:
+    return list(docs.keys())
+
+@mcp.resource(
+    "docs://documents/{doc_id}",
+    mime_type="text/plain"
+)
+
+def fetch_doc(doc_id: str) -> str:
+    if doc_id not in docs:
+        raise ValueError(f"Doc with id {doc_id} not found in docs")
+    return docs[doc_id]
+
 # ---------------- Run MCP Server ---------------- #
 if __name__ == "__main__":
     mcp.run(transport="stdio")
